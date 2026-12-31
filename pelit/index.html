@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelit</title>
+<meta name="theme-color" content="#101534">
+<link rel="manifest" href="pelit.webmanifest">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+  color:white; background:radial-gradient(ellipse at top,#393574,transparent 70%),#101534;
+  font:700 1rem ui-rounded,system-ui,sans-serif; text-align:center }
+main { width:min(92%,860px); padding:24px 0 }
+h1 { margin:0 0 .65em; font-size:clamp(2rem,6vw,4rem); letter-spacing:-.04em }
+nav { display:grid; gap:24px; grid-template-columns:repeat(2,1fr) }
+a { display:grid; color:white; background:#1b2449; border-radius:28px; overflow:hidden;
+  text-decoration:none; box-shadow:0 7px #080c24; border:3px solid #6f82bc }
+a:hover,a:focus-visible { border-color:#ffe478 }
+a:active { transform:translateY(4px) }
+.art { height:clamp(150px,33vh,310px); background:#020617 url(../icon.png) center/contain no-repeat }
+.meadow { background:#99dbeb url(../auloku/niitty.svg) center/cover; display:flex; align-items:center; justify-content:center }
+i { width:46%; aspect-ratio:1; background:url(../auloku/hahmot.png) 0 0/400% }
+i+i { background-position:33.333% 33.333%; width:36%; margin-top:10% }
+strong { padding:18px 4px; font-size:clamp(1.05rem,2.7vw,1.55rem) }
+strong::before { content:"▶"; color:#ffe478; margin-right:.55em; font-size:.8em }
+@media(max-width:620px) {
+  nav { grid-template-columns:1fr; margin:auto; max-width:360px; gap:16px }
+  .art { height:clamp(135px,26vh,200px) }
+  strong { padding:12px 0 }
+}
+</style>
+<main>
+<h1>Valitse peli</h1>
+<nav>
+  <a href="../"><span class="art"></span><strong>Energian keräysaukko</strong></a>
+  <a href="../auloku/"><span class="art meadow"><i></i><i></i></span><strong>Aulokun varusteet</strong></a>
+</nav>
+</main>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js")</script>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Pelit",
+  "lang": "fi",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#101534",
+  "theme_color": "#101534",
+  "icons": [{"src":"../icon.png","sizes":"512x512","type":"image/png"}]
+}

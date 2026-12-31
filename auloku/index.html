@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aulokun varusteet</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js")</script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="saha" transform="rotate(-35 50 50)">
+        <path fill="currentColor" d="M30 30 92 39V55l-6-4-5 7-5-5-5 7-5-5-5 7-5-5-5 7-5-5-5 7-6-6-5 2Z"/>
+        <path fill="var(--handle)" fill-rule="evenodd" d="M13 25H36V70H13Q6 70 6 62V33Q6 25 13 25M15 36V59H26V36Z"/>
+      </g>
+      <g id="vasara" transform="rotate(35 50 50)">
+        <rect x="42" y="28" width="16" height="64" rx="6" fill="var(--handle)"/>
+        <path fill="currentColor" d="M16 12H32V17H57Q78 17 86 41L65 34H32V39H16Z"/>
+      </g>
+      <g id="kirves" transform="rotate(34 50 50)">
+        <rect x="36" y="9" width="14" height="84" rx="6" fill="var(--handle)"/>
+        <path fill="currentColor" d="M22 16H51L78 7Q91 32 78 54L51 39H22Z"/>
+      </g>
+      <g id="lapio" transform="rotate(35 50 50)">
+        <path d="M50 68V31Q35 28 37 10H63Q65 28 50 31" fill="none" stroke="var(--handle)" stroke-width="9" stroke-linejoin="round"/>
+        <path fill="currentColor" d="M29 56H71V70Q71 85 50 94Q29 85 29 70Z"/>
+      </g>
+      <g id="hakku" transform="rotate(32 50 50)">
+        <rect x="43" y="9" width="14" height="86" rx="6" fill="var(--handle)"/>
+        <path fill="currentColor" d="M4 47Q14 12 50 13Q86 12 96 47Q50 14 4 47Z"/>
+        <rect x="38" y="12" width="24" height="21" rx="4" fill="currentColor"/>
+      </g>
+      <g id="omena">
+        <path d="M51 40Q50 20 39 10" stroke="#743e21" stroke-width="7" fill="none"/>
+        <path d="M50 29Q54 5 82 9Q77 31 50 29" fill="#509634"/>
+        <path d="M50 36C7 8 2 76 35 92Q42 95 50 90Q60 95 66 92C98 76 93 8 50 36" fill="#ed493a"/>
+        <path d="M26 56Q26 45 34 44" fill="none" stroke="#ffb797" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <g id="puulaudat" transform="rotate(-23 50 50)" stroke="#874822" stroke-width="3">
+        <rect x="12" y="21" width="78" height="18" rx="2" fill="#f3b657"/>
+        <rect x="6" y="41" width="78" height="18" rx="2" fill="#dc8b37"/>
+        <rect x="14" y="61" width="78" height="18" rx="2" fill="#f3b657"/>
+        <path d="M20 30H52M65 30H78M39 50H74M23 70H39M54 70H84" stroke-linecap="round"/>
+      </g>
+      <g id="naulat" fill="#1774df" stroke="#0a438c" stroke-width="2">
+        <g transform="rotate(-21 27 50)">
+          <path d="M22 23H32V77L27 90 22 77Z"/>
+          <rect x="13" y="16" width="28" height="9" rx="3"/>
+        </g>
+        <g transform="rotate(17 69 50)">
+          <path d="M64 18H74V72L69 85 64 72Z"/>
+          <rect x="55" y="11" width="28" height="9" rx="3"/>
+        </g>
+      </g>
+    <g id="pine">
+      <path fill="#70513e" d="M-12 0l6-130H6L12 0Z"/>
+      <path fill="#237e62" d="M0-280-60-153H-41L-84-70Q0-45 84-70L41-153H60Z"/>
+      <path fill="#3ba572" d="M0-280-60-153Q-20-132 60-153ZM-20-166-84-70Q-32-82 5-147Z"/>
+    </g>
+
+      <g id="heinä" stroke="#925429" stroke-width="3" stroke-linejoin="round">
+        <path fill="#ffd04a" d="M6 84L27 57 16 60 41 25 36 13 57 20 70 41 64 41 92 84Z"/>
+        <path stroke="#db8620" fill="none" d="M25 78L47 42M48 76L53 52M70 77L60 57"/>
+      </g>
+      <g id="nuotio">
+        <path stroke="#82452e" stroke-width="13" stroke-linecap="round" d="M19 88L78 71M21 71L80 88"/>
+        <path fill="#ef5122" d="M49 78Q10 75 24 33L36 45Q48 31 44 5Q90 37 74 66Q66 79 49 78"/>
+        <path fill="#ffce39" d="M50 78Q25 75 52 37Q78 75 50 78"/>
+      </g>
+      <g id="roihu">
+        <use href="#nuotio" transform="translate(-3 27) scale(.65)"/>
+        <use href="#nuotio" transform="translate(38 27) scale(.65)"/>
+        <use href="#nuotio"/>
+      </g>
+      <symbol id="koti" overflow="hidden" viewBox="842 84 790 611"><image href="talot.png" width="2172" height="724"/></symbol>
+      <g id="maalisuti" transform="rotate(32 50 50)">
+        <path fill="#9c582e" d="M25 14H75V54H57V91H43V54H25Z"/>
+        <path fill="#1d9ccc" d="M25 12H75V38L62 30 55 42 39 29 25 36Z"/>
+        <rect x="24" y="43" width="52" height="13" fill="#758796"/>
+      </g>
+      <g id="graffitipullo" stroke="#38283d" stroke-width="4" stroke-linejoin="round">
+        <path fill="#d1dce8" d="M29 33L40 19H60L71 33V89Q50 98 29 89Z"/>
+        <path fill="#ec558d" d="M29 39H71V82H29Z"/>
+        <path fill="#ffe57c" d="M52 42L35 64H48L43 78L66 54H52Z"/>
+        <rect x="41" y="7" width="18" height="13" rx="3" fill="#615b6e"/>
+        <path stroke="#ec558d" stroke-linecap="round" d="M66 12H84M65 6L77 2M65 18L77 23"/>
+      </g>
+      <g id="moottorisaha" transform="rotate(-25 50 50)">
+        <rect x="35" y="45" width="62" height="19" rx="9" fill="#a4bdc1" stroke="#384c55" stroke-width="5" stroke-dasharray="5 2"/>
+        <path d="M11 68V34H40V68" stroke="#354944" stroke-width="8" fill="none"/>
+        <rect x="6" y="43" width="45" height="31" rx="6" fill="#e96b25"/>
+        <circle cx="34" cy="58" r="8" fill="#344348"/>
+      </g>
+      <g id="luuta" transform="rotate(28 50 50)">
+        <rect x="44" y="4" width="12" height="60" rx="6" fill="#8d4627"/>
+        <path fill="#eba837" d="M37 49H63L81 90H19Z"/>
+        <path stroke="#884024" stroke-width="5" d="M33 59H67M42 72L37 90M55 72L59 90"/>
+      </g>
+      <g id="lehtipuhallin" transform="rotate(18 50 50)">
+        <path stroke="#394a54" stroke-width="12" d="M37 53H93"/>
+        <path fill="none" stroke="#394a54" stroke-width="8" d="M12 47V26H44V47"/>
+        <circle cx="27" cy="55" r="23" fill="#ef8532"/>
+        <circle cx="27" cy="55" r="13" fill="#435b60"/>
+        <path stroke="#eee" stroke-width="3" d="M18 51H36M18 59H36"/>
+      </g>
+      <g id="metallitangot" transform="rotate(-35 50 50)" stroke-linecap="round">
+        <path d="M10 28H90M10 50H90M10 72H90" stroke="#465b6f" stroke-width="14"/>
+        <path d="M10 25H90M10 47H90M10 69H90" stroke="#bce3f2" stroke-width="5"/>
+      </g>
+      <g id="takka">
+        <path fill="#b35138" stroke="#633829" stroke-width="4" d="M13 93V25H87V93ZM8 12H92V28H8Z"/>
+        <path fill="#352630" d="M26 92V62A24 24 0 0 1 74 62V92Z"/>
+        <use href="#nuotio" transform="translate(24 42) scale(.52)"/>
+      </g>
+      <g id="naulain">
+        <path fill="#f1ae29" stroke="#493f32" stroke-width="5" d="M12 20H76V52H12Z"/>
+        <path fill="#495665" d="M19 54H39V88H19ZM75 31H94V42H75ZM54 52H70V86H54Z"/>
+      </g>
+      <g id="ruohonleikkuri">
+        <path fill="none" stroke="#445266" stroke-width="8" d="M6 17H20L44 67"/>
+        <rect x="41" y="39" width="38" height="23" rx="6" fill="#465266"/>
+        <rect x="19" y="55" width="76" height="22" rx="8" fill="#d54829"/>
+        <circle cx="32" cy="78" r="12"/><circle cx="81" cy="78" r="12"/>
+      </g>
+      <g id="miekka" transform="rotate(40 50 50)">
+        <path fill="#cbecff" stroke="#394361" stroke-width="4" d="M50 3L62 22 58 68H42L38 22Z"/>
+        <path stroke="#607da6" stroke-width="4" d="M50 27V64"/>
+        <path stroke="#6b392a" stroke-width="12" d="M50 69V97"/>
+        <path stroke="#edac28" stroke-width="9" stroke-linecap="round" d="M27 68H73M45 94H55"/>
+      </g>
+      <g id="vuode">
+        <path fill="#82472e" d="M5 18H15V61H85V43H95V88H85V74H15V88H5Z"/>
+        <rect x="15" y="35" width="32" height="23" rx="8" fill="#c6e7fa"/>
+        <rect x="38" y="39" width="47" height="22" rx="5" fill="#ce4840"/>
+      </g>
+      <g id="metallisaha">
+        <path fill="none" stroke="#4d6076" stroke-width="10" d="M10 73V33H89V73"/>
+        <path stroke="#3188d9" stroke-width="7" stroke-dasharray="6 2" d="M10 71H90"/>
+        <path stroke="#c45332" stroke-width="14" d="M12 52V92"/>
+      </g>
+      <g id="maapora">
+        <rect x="28" y="4" width="44" height="30" rx="6" fill="#ee7b1a"/>
+        <path stroke="#2c3a45" stroke-width="9" d="M6 26H94M50 34V96"/>
+        <path stroke="#7798ac" stroke-width="9" d="M27 37L74 52M29 56L71 71M36 76L65 86"/>
+      </g>
+      <g id="kivääri" transform="rotate(-25 50 50)">
+        <path stroke="#354250" stroke-width="8" d="M37 44H96M55 32H74M62 32V42"/>
+        <path fill="#8f4b27" stroke="#482f2b" stroke-width="3" d="M4 40H76V54H49L42 73H30L33 53 5 64Z"/>
+        <path stroke="#3b4658" stroke-width="12" d="M57 53L60 67"/>
+      </g>
+      <g id="pelti" stroke="#30455b" stroke-width="3">
+        <path fill="#adcee0" d="M6 22L83 9 95 78 18 91Z"/>
+        <path stroke="#66869e" stroke-width="6" d="M18 28L27 80M35 25L44 77M52 22L61 74M69 19L78 71"/>
+      </g>
+      <g id="panssari" stroke="#26354f" stroke-linejoin="round" stroke-width="4">
+        <path fill="#81b3d4" d="M29 9Q50 42 71 9L93 20 85 48 74 42 80 82 50 95 20 82 26 42 15 48 7 20Z"/>
+        <path fill="#d9eafa" d="M26 42L50 51 74 42 69 70 50 80 31 70Z"/>
+        <path d="M50 51V80"/>
+      </g>
+      <g id="kypärä">
+        <path fill="#ffc334" stroke="#714120" stroke-width="5" d="M12 63Q12 17 50 17T88 63H96V75H4V63Z"/>
+        <path stroke="#fff094" stroke-width="9" d="M47 22V54"/>
+      </g>
+      <symbol id="torni" overflow="hidden" viewBox="1660 0 456 707"><image href="talot.png" width="2172" height="724"/></symbol>
+      <symbol id="pirtti" overflow="hidden" viewBox="0 242 839 442"><image href="talot.png" width="2172" height="724"/></symbol>
+      <g id="tikari" transform="rotate(38 50 50)">
+        <path fill="#cbecff" stroke="#394361" stroke-width="4" d="M50 12L65 57H35Z"/>
+        <path stroke="#794527" stroke-width="13" d="M50 59V87"/>
+        <path stroke="#d99b24" stroke-width="8" d="M26 58H74M41 88H59"/>
+      </g>
+      <g id="betoni">
+        <path fill="#aaa59c" stroke="#595957" stroke-width="4" d="M22 9H78L72 22Q95 55 78 79L86 91H14L21 79Q5 55 27 22Z"/>
+        <path stroke="#6b6864" stroke-width="5" d="M25 22H72M21 79H78"/>
+        <path fill="#676e76" d="M27 58L43 38H68L76 58Z"/>
+      </g>
+      <g id="auto" stroke="#283549" stroke-width="4" stroke-linejoin="round">
+        <path fill="#ef4441" d="M7 75V55L18 51 31 30H62L76 51 94 56V75Z"/>
+        <path fill="#c6efff" d="M25 51L35 35H58L68 51ZM47 35V51"/>
+        <circle cx="25" cy="74" r="11" fill="#404859"/><circle cx="74" cy="74" r="11" fill="#404859"/>
+        <path stroke="#eee" stroke-width="7" stroke-linecap="round" d="M25 74h1M74 74h1M87 61h2"/>
+      </g>
+      <g id="maasturi" stroke="#243445" stroke-width="4" stroke-linejoin="round">
+        <path fill="#eab03f" d="M6 70V43H14V24H60L75 43 94 47V70Z"/>
+        <path fill="#def7ff" d="M20 43V30H55L67 43ZM43 30V43"/>
+        <circle cx="25" cy="71" r="14" fill="#414c50"/><circle cx="75" cy="71" r="14" fill="#414c50"/>
+        <path stroke="#e6d4ad" stroke-width="9" stroke-linecap="round" d="M25 71h1M75 71h1"/>
+      </g>
+      <g id="kilpi" stroke="#26354f" stroke-width="5">
+        <path fill="#3176af" d="M50 6L87 21Q91 75 50 95Q9 75 13 21Z"/>
+        <path fill="#f3c252" d="M50 24L57 41 74 42 61 54 65 71 50 61 35 71 39 54 26 42 43 41Z"/>
+      </g>
+      <g id="haarniska"><use href="#panssari"/></g>
+      <g id="jousipyssy" fill="none" stroke-linecap="round">
+        <path stroke="#63371e" stroke-width="8" d="M17 10Q98 50 17 90"/>
+        <path stroke="#63656b" stroke-width="3" d="M17 10L8 50 17 90"/>
+        <path stroke="#394a54" stroke-width="5" d="M6 50H90L76 40M90 50L76 60"/>
+      </g>
+      <g id="tykki">
+        <path stroke="#354250" stroke-width="23" d="M19 60L86 29"/>
+        <path stroke="#677883" stroke-width="7" d="M75 18L89 47"/>
+        <circle cx="34" cy="68" r="21" stroke="#673b26" stroke-width="6" fill="#d59649"/>
+        <circle cx="34" cy="68" r="7" fill="#673b26"/>
+      </g>
+      <g id="ukkostykki"><use href="#tykki"/><path fill="#ffd03c" d="M35 10H59L42 31H55L21 62 30 39H16Z"/></g>
+      <g id="kulta"><path fill="#ffc01f" stroke="#ae6413" stroke-width="4" d="M6 76L22 35 66 19 92 62 48 85Z"/><path fill="#fff384" d="M22 35L66 19 74 31 33 47Z"/></g>
+      <g id="timantti" fill="#6feaff" stroke="#117ca8" stroke-linejoin="round" stroke-width="4">
+        <path d="M7 39L25 16H75L93 39 50 90Z"/><path fill="none" d="M7 39H93M50 90L31 39 50 16 69 39 50 90"/>
+      </g>
+      <g id="reppu" stroke="#432e22" stroke-width="5">
+        <rect x="34" y="6" width="32" height="24" rx="9" fill="none"/>
+        <rect x="11" y="18" width="78" height="76" rx="18" fill="#b6642c"/>
+        <rect x="21" y="53" width="58" height="33" rx="7" fill="#de893f"/>
+        <path d="M12 32Q50 63 88 32V22H12Z" fill="#ebaa55"/><path stroke="#ffd260" stroke-width="10" d="M50 38V58"/>
+      </g>
+      <g id="tuoli" stroke="#56301c" stroke-width="6" fill="#cb7837" stroke-linejoin="round">
+        <path d="M23 95V8H72V95M23 39H72M12 93V53H86V93M12 63H86"/><path fill="#de5340" d="M12 53L23 39H72L86 53Z"/>
+      </g>
+      <g id="pöytä" stroke="#512d1a" stroke-width="7" fill="#c8793f">
+        <path d="M15 88V44M85 88V44M28 66V30M72 66V30"/><ellipse cx="50" cy="36" rx="46" ry="17"/>
+      </g>
+      <g id="kukka">
+        <path stroke="#327545" stroke-width="7" d="M50 70V24M50 60L19 36M50 52L80 31"/>
+        <path fill="#b55331" stroke="#713129" stroke-width="4" d="M20 59H80L71 94H29Z"/>
+        <circle cx="50" cy="20" r="18" fill="#f06490"/><circle cx="50" cy="20" r="8" fill="#ffe17a"/>
+        <circle cx="19" cy="35" r="12" fill="#ffc731"/><circle cx="81" cy="30" r="13" fill="#ee6073"/>
+      </g>
+      <g id="muna">
+        <path fill="#a8ecff" stroke="#225986" stroke-width="5" d="M50 5C20 5-9 95 50 95S80 5 50 5Z"/>
+        <g fill="#579fde"><circle cx="37" cy="37" r="7"/><circle cx="63" cy="57" r="9"/><circle cx="35" cy="72" r="6"/></g>
+      </g>
+      <g id="purjealus">
+        <path d="M48 8V77" stroke="#5d4140" stroke-width="4"/>
+        <path fill="#fff5d5" d="M44 12L9 67H44ZM53 23V67H90Z"/>
+        <path fill="#794137" d="M2 72H98L79 89H18Z"/><path fill="#db5136" d="M50 6V21L77 13Z"/>
+      </g>
+      <g id="pihapuu"><path stroke="#724324" stroke-width="12" d="M50 40V100"/><path fill="#206044" d="M50 0L7 78H94Z"/><path fill="#48924a" d="M50 0L18 54H82Z"/></g>
+      <g id="aita" stroke="#573d26" stroke-width="3" fill="#fff5ce"><path d="M0 48H100V62H0ZM0 76H100V88H0Z"/><path d="M10 100V32L19 20L28 32V100ZM45 100V32L54 20L63 32V100ZM80 100V32L89 20L98 32V100Z"/></g>
+      <g id="rautalaatta" stroke="#29384c" stroke-width="4">
+        <path fill="#58667b" d="M5 38L69 16 95 56V70L29 90 5 51Z"/>
+        <path fill="#bdccda" d="M5 38L69 16 95 56 29 76Z"/>
+        <circle cx="18" cy="40" r="2"/><circle cx="68" cy="26" r="2"/><circle cx="33" cy="64" r="2"/><circle cx="82" cy="53" r="2"/>
+      </g>
+      <g id="kivetys" stroke="#514b4c" stroke-width="3">
+        <rect x="3" y="13" width="56" height="35" rx="7" fill="#bcb2a4"/>
+        <rect x="61" y="13" width="36" height="35" rx="7" fill="#9799a0"/>
+        <rect x="3" y="50" width="34" height="35" rx="7" fill="#948d83"/>
+        <rect x="39" y="50" width="58" height="35" rx="7" fill="#c6c5bc"/>
+      </g>
+      <g id="verhot">
+        <path d="M10 15H90" stroke="#7b481f" stroke-linecap="round" stroke-width="8"/>
+        <path fill="#c43145" stroke="#842539" stroke-width="3" d="M12 17H48Q44 48 24 59L34 91H12ZM88 17H52Q56 48 76 59L66 91H88Z"/>
+        <path stroke="#ffcb4d" stroke-width="6" d="M10 59H27M73 59H90"/>
+      </g>
+      <symbol id="majakka" viewBox="0 0 75 100">
+        <path fill="#ffe393" opacity=".8" d="M37 18L0 9V26ZM37 18L75 9V26Z"/>
+        <g stroke="#463237" stroke-width="1.6" stroke-linejoin="round">
+          <path fill="#faf2db" d="M17 96L26 27H49L58 96Z"/>
+          <path fill="#b63532" d="M24 43H51L53 57H22ZM20 72H55L57 86H18Z"/>
+          <path fill="#ffdd71" d="M26 26V13H49V26Z"/>
+          <path fill="#ad332d" d="M21 13L37 2L54 13ZM20 23H55V29H20Z"/>
+          <path fill="#293d53" d="M32 96V82H43V96ZM34 35H41V41H34ZM34 61H41V68H34Z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main hidden>
+    <section id="room" aria-label="Kodin sisätila" hidden>
+      <button class="window" aria-label="Ikkuna" aria-pressed="false"><svg aria-hidden="true"><use href="#actor-7"/></svg><span class="drapes"></span></button>
+      <button id="curtains">Tee verhot</button>
+      <div id="furniture"></div>
+      <div id="dust"></div>
+      <button class="rug" aria-label="Matto" aria-pressed="true"></button>
+      <button id="room-bed" aria-label="Nuku"><svg viewBox="0 0 100 100"><use href="#vuode"/></svg></button>
+      <button id="hearth" aria-label="Takka">
+        <svg viewBox="0 0 100 100"><use href="#takka"/></svg>
+        <span>+ Takka</span>
+      </button>
+      <div id="floorNav">
+        <strong id="floorName"></strong>
+        <span id="timberCount"></span>
+        <button id="hatch" hidden></button>
+        <button id="showLock" aria-controls="hatchPanel" hidden></button>
+        <button id="down" hidden></button>
+        <button id="stairs"></button>
+        <button id="roof" hidden>↑ Katolle</button>
+      </div>
+      <div id="hatchPanel" hidden>
+        <button id="hatchCover"></button>
+        <button id="lock"></button>
+      </div>
+      <button id="chest" hidden>
+        <svg viewBox="0 0 120 84" aria-hidden="true">
+          <g stroke="#40251d" stroke-width="4">
+            <path fill="#975121" d="M6 38Q6 6 27 6H93Q114 6 114 38V78H6Z"/>
+            <path fill="#d08b42" d="M6 38Q6 6 27 6H93Q114 6 114 38Z"/>
+            <path fill="none" stroke="#f1bc49" stroke-width="9" d="M23 13V75M97 13V75"/>
+            <rect fill="#ffd066" x="48" y="28" width="24" height="27" rx="4"/>
+            <path d="M60 36V46"/>
+          </g>
+        </svg>Arkku
+      </button>
+      <button id="stairSite" hidden><svg viewBox="0 0 100 100">
+        <path fill="#693b25" stroke="#432817" stroke-width="4" d="M5 93V76H23V58H41V40H59V22H77V5H95V93Z"/>
+        <path stroke="#fdd287" stroke-width="6" d="M3 76H25M21 58H43M39 40H61M57 22H79M75 5H96"/>
+      </svg></button>
+      <button id="leave">EXIT</button>
+    </section>
+    <div id="track"><div id="leaves"></div><div id="buildings"></div></div>
+    <div id="sea" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#purjealus"/></svg><svg viewBox="0 0 100 100"><use href="#purjealus"/></svg></div>
+    <div id="readings">
+      <span id="temperature" aria-label="Lämpötila"></span>
+      <span id="finds" hidden aria-live="polite"></span>
+    </div>
+    <button id="eat" hidden aria-label="Syö omena">👄</button>
+    <div id="market" hidden>
+      <strong>Kultakauppa</strong>
+      <span id="wallet"></span>
+      <button id="buyGold">Kulta · 3 metallia</button>
+      <button id="buyDiamond">Timantti · 6 metallia</button>
+      <button id="returnLand">Palaa maastoon</button>
+    </div>
+    <div id="birds"></div>
+    <div id="clouds"></div>
+    <div id="shade"></div>
+    <button id="turn" aria-label="Käänny" aria-pressed="false">↻</button>
+    <button id="forward" aria-label="Eteenpäin vuorelle">⌃</button>
+    <button id="west" aria-label="Edellinen maasto">‹</button>
+    <button id="east" aria-label="Seuraava maasto">›</button>
+    <button id="surface" hidden>Takaisin maan pinnalle</button>
+    <div id="zombies"></div>
+    <div id="hatchlings" hidden></div>
+    <svg class="tree" viewBox="-84 -280 168 280"><use href="#pine"/></svg>
+    <svg class="tree" viewBox="-84 -280 168 280"><use href="#pine"/></svg>
+    <svg class="tree" viewBox="-84 -280 168 280"><use href="#pine"/></svg>
+    <div id="helper" hidden><svg><use href="#actor-0"/></svg></div>
+    <button id="ride" aria-pressed="false" aria-label="Ratsasta lohikäärmeellä">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path fill="#fff7cf" stroke="#422849" stroke-width="4" d="M16 20Q23 77 84 87Q42 55 54 15Q30 6 16 20Z"/>
+      </svg>
+    </button>
+    <div id="player"></div>
+    <div id="pet"></div>
+    <div id="party"></div>
+    <button id="baby" aria-label="Poikanen"><svg viewBox="0 0 100 100"><use href="#actor-15"/></svg><span></span></button>
+    <button id="construct" aria-label="Rakentaminen" aria-haspopup="dialog">R</button>
+    <button id="exit" aria-label="Ulos hahmovalikkoon">U</button>
+    <div id="speech" role="status"></div>
+    <div id="status" role="status"></div>
+    <div class="friends">
+      <button aria-label="Latti" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#actor-0"/></svg>
+        <span>Moi! Minä olen Latti.</span>
+      </button>
+      <button aria-label="Tervahammas" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#actor-1"/></svg>
+        <span>Höhöö! Kiva kun tulit!</span>
+      </button>
+      <button aria-label="Pitkäkynsi" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#actor-2"/></svg>
+        <span>Moro, kaveri!</span>
+      </button>
+      <button aria-label="Huhu" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#actor-3"/></svg>
+        <span>Huhuu! Leikitäänkö?</span>
+      </button>
+    </div>
+    <div id="palette" hidden role="group" aria-label="Maalaus">
+      <div id="paints"></div>
+      <button id="erase" aria-label="Pyyhekumi" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true">
+        <path fill="#f57e94" stroke="#432735" stroke-width="3" d="M3 25L24 4L37 17L19 35H13Z"/>
+        <path fill="#c6ede9" stroke="#432735" stroke-width="3" d="M3 25L13 15L26 28L19 35H13Z"/>
+      </svg></button>
+      <button id="finishPaint" aria-label="Lopeta maalaaminen">✓</button>
+    </div>
+    <output aria-live="polite"></output>
+    <button id="open" aria-label="Varusteet" aria-haspopup="dialog">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#saha"/></svg>
+    </button>
+  </main>
+
+  <dialog id="storage" aria-labelledby="storageTitle">
+    <header><h1 id="storageTitle">Kellarin arkku</h1><button id="shutChest" aria-label="Sulje arkku">×</button></header>
+    <p>Siirrä yksi tavara kerrallaan.</p>
+    <div id="stores"></div>
+  </dialog>
+  <dialog id="start" aria-labelledby="choose">
+    <a href="../pelit/" style="float:left;padding:12px;color:#16462f">‹ Pelit</a>
+    <h1 id="choose">Valitse hahmosi</h1>
+    <div id="browse">
+      <button id="previous" aria-label="Edelliset hahmot">‹</button>
+      <input id="page" type="range" min="1" max="100" aria-label="Hahmosivu">
+      <label><input id="number" type="number" min="1" max="1000" aria-label="Hahmon numero"> / 1000</label>
+      <button id="next" aria-label="Seuraavat hahmot">›</button>
+    </div>
+    <div id="heroes" class="choices"></div>
+    <div class="custom">
+      <label>Väri <input id="color" type="range" min="0" max="19" value="0"></label>
+      <label>Merkki <select id="badge"></select></label>
+    </div>
+    <h2>Valitse lemmikki</h2>
+    <div id="pets" class="choices"></div>
+    <button id="play">Pelaa</button>
+  </dialog>
+  <dialog id="homes" aria-labelledby="home-title">
+    <h2 id="home-title">Valitse kotisi</h2>
+    <nav><button id="backTen" aria-label="Edelliset talot">‹</button><span id="range"></span><button id="aheadTen" aria-label="Seuraavat talot">›</button></nav>
+    <div id="models"></div><button id="keep">Pidä rakentamani talo</button>
+  </dialog>
+  <dialog id="equipment" aria-labelledby="heading">
+    <header>
+      <h1 id="heading">Varusteet</h1>
+      <button id="close" aria-label="Sulje">×</button>
+    </header>
+    <label id="placement"><input type="checkbox" id="drop"> Aseta varuste maahan tai lattialle</label>
+    <details id="guide">
+      <summary>Peliohjeet</summary>
+      <p>Ylänuoli vie vuorelle. Kiipeä huipulle tai napauta tummaa onkaloa. Huipulta ylänuoli vie seuraavaan maastoon. Pitkä kävely vaihtaa maisemaa myös ilman nuolia.</p>
+      <p>Poikaset ja kaverit auttavat taistelussa. Napauta poikasta nostaaksesi sen päähäsi ja uudelleen siirtääksesi sen toiselle puolelle. Miekka ja tikari toimivat jalan vain läheltä. Lohikäärmeen selästä voit heittää tikarin.</p>
+      <p>R avaa rakentamisen. Valitse ensin rakennustarvike tai avaa työpaja. Hakku jättää kuoppia. Kultaa ja timantteja nostetaan käteen. Maata voi vaihtaa rakennusvalikosta.</p>
+      <p>Lohikäärmeen selästä voi heittää tikarin tai ampua jousipyssyllä tai kiväärillä. Kilpi ja haarniska suojaavat puraisuilta.</p>
+      <p>Valitse maalisuti tai graffitipullo ja väri. Maalaa napauttamalla tai piirtämällä sormella. Ikkunan maali peittää näkymän. Pyyhekumilla voit poistaa maalauksen napauttamalla sitä. Lopeta painamalla ✓.</p>
+      <p>Valitse omena ja napauta suuta syödäksesi. Kellarissa voit säilyttää tavaroita arkussa. Kun nouset ylös, paina Sulje luukku ja sitten Lukitse.</p>
+      <p>Valitse viimeisen naulan jälkeen yksi sadasta talosta tai pidä oma mallisi. Portaisiin kuluu kaksi puuta. Kaada kuusia saadaksesi lisää. Paina Rakenna portaat, siirrä matto ja valitse vapaa paikka. Hakkaa merkkiä kolmesti ja napauta aukkoa. Jatka uudelle kerrokselle tai katolle. Käänny ↻-napista nähdäksesi reppusi.</p>
+      <p>Valitse talomalli R-valikosta. Sisällä voit valita tuolin, pöydän tai kukan ja napauttaa sen paikkaa. Napauta esinettä kerätäksesi sen takaisin. Reppu näyttää kerätyt aarteet.</p>
+      <p>Valitse Betoni ja napauta kahta kohtaa rakentaaksesi tien. Valitse Auto tai Maasturi ajamiseen. Valitse sama ajoneuvo uudelleen poistuaksesi kyydistä.</p>
+      <p>Myös neljä metallitankoa voi naulata kodiksi. Miekka tylsyy kuudesta osumasta. Teroita se lohikäärmeen siipeen.</p>
+      <p>Napauta ikkunaa avataksesi tai sulkeaksesi sen. Napauta mattoa laittaaksesi sen pois ja paina Matto-painiketta palauttaaksesi sen. Valitse Takka ja napauta vapaata kohtaa lisätäksesi takan. Hakku pienentää tai purkaa takan.</p>
+      <p>Napauta kaveria, niin hän lähtee mukaan. Napauta uudelleen, niin hän jää paikalle. Sinisestä poikaspainikkeesta saat perheenlisäystä.</p>
+      <p>Valitse kivetys ja napauta maata. Sama kohta poistaa kivet. Valitse kivetys uudelleen lopettaaksesi. Laske metallitanko maahan. Napauta tankoa kahdesti tehdäksesi rautalaatan. Tee kuusi rautalaattaa. Valitse naulat ja napauta jokaista laattaa. Valitse vasara ja napauta jokaista uudelleen. Kerää valmis panssari tyhjin käsin. Kiväärillä voit torjua zombin napauttamalla sitä.</p>
+      <p>Suosta pääset takaisin kuivalle maalle napauttamalla rantaa. Kotona voit lämmitellä takan luona tai mennä peiton alle sänkyyn. Lehtipuhallin siivoaa myös lattian.</p>
+      <p>Napauta kauas sivulle, niin kamera seuraa sinua. Vedä valmis koti uuteen paikkaan. Kasvata sitä metallitangoilla.</p>
+      <p>Vaihda maisemaa reunanuolista. Valitse hakku ja napauta maata kolmesti. Palaa samaan kaivokseen nuolesta kuopassa tai peitä kuoppa betonilla. R-valikon Kaupungille-painikkeesta pääset ostamaan metallilla kultaa ja timantteja.</p>
+      <p>Örkkejä ja zombeja ilmestyy läpi yön. Mene lähelle iskeäksesi miekalla. Lohikäärme lentää nopeasti ja suojaa puraisuilta.</p>
+      <p>Yöllä torju zombit miekalla tai nuku vuoteessa aamuun. Ratsasta lohikäärmeellä, valitse miekka ja hankaa siipeä edestakaisin teroittaaksesi terän.</p>
+      <p>Napauta kuusen latvaa kiivetäksesi. Kynsipainikkeella pääset lohikäärmeen selkään ja takaisin maahan. Myös pöllöt lentävät. Vihreä U avaa hahmovalikon. R avaa rakennustarvikkeet, työpajan ja maavalinnan.</p>
+      <p>Valitse puulaudat ja napauta neljää eri paikkaa. Valitse naulat ja napauta jokaista lautaa. Napauta kotia päästäksesi sisälle. EXIT vie ulos. Suurenna sahalla kotia ulkona ja takkaa sisällä.</p>
+      <p>Napauta samaa rungon kohtaa kirveellä neljästi tai moottorisahalla kahdesti. Puhalla lehdet pois ja avaa työpaja. Luudalla voit poistaa rakennelmia.</p>
+    </details>
+    <details id="clothes">
+      <summary>Asut ja kypärät</summary>
+      <button data-outfit="none" aria-pressed="true">Oma asu</button>
+      <button data-outfit="helmet" aria-pressed="false">Kypärä</button>
+      <button data-outfit="horns" aria-pressed="false">Sarvikypärä</button>
+      <button data-outfit="miner" aria-pressed="false">Kaivoskypärä</button>
+      <button data-outfit="knight" aria-pressed="false">Ritarikypärä</button>
+      <button data-outfit="ice" aria-pressed="false">Jääkypärä</button>
+      <button data-outfit="giant" aria-pressed="false">Jättiläisen asu</button>
+    </details>
+    <div id="countries">
+      <button id="visit">Kaupungille</button>
+      <label>Talomalli <select id="model">
+        <option value="">Lautojen mukaan</option><option value="koti">Omakotitalo</option>
+        <option value="pirtti">Talo</option><option value="torni">Torni</option>
+      </select></label>
+      <label>Maa <select id="country">
+        <option>Suomi</option><option>Islanti</option><option>Japani</option><option>Egypti</option>
+      </select></label>
+    </div>
+    <div id="treasure">Kultaa 0 · Timantteja 0</div>
+    <details id="workshop">
+      <summary>Työpaja · puuta <span id="wood">0</span></summary>
+      <p>Metallia <span id="metal">0</span>. Kaada kuusia ja louhi metallia hakulla maan alta.</p>
+      <p id="ammo"></p>
+      <button data-metal="1" disabled>Luodit</button>
+      <button data-metal="2" disabled>Lipas</button>
+      <fieldset id="parts">
+        <legend>Tykit · valitse tarvikkeet</legend>
+        <label><input type="checkbox" id="timber"> Puu</label>
+        <label><input type="checkbox" id="iron"> Metalli</label>
+        <label><input type="checkbox" id="hammer"> Vasara</label>
+      </fieldset>
+      <button data-cannon data-metal="2" data-wood="1" disabled>Tykki</button>
+      <button data-cannon data-metal="3" data-wood="1" disabled>Ukkostykki</button>
+      <p>Luolasta löytyy myös lyijyä.</p>
+      <p id="stock"></p>
+      <button id="makeBall" disabled>Valmista tykinkuula</button>
+      <div id="loaders"></div>
+      <button data-wood="1" disabled>Naulain</button>
+      <button data-wood="1" disabled>Ruohonleikkuri</button>
+      <button data-metal="1" data-product="pelti" disabled>Pelti</button>
+      <button data-metal="1" disabled>Miekka</button>
+      <button data-metal="4" data-wood="1" disabled>Metallisaha</button>
+      <button data-metal="6" data-wood="2" disabled>Maapora</button>
+    </details>
+    <button id="emptyHands">Tyhjät kädet</button>
+    <div id="tools"></div>
+  </dialog>
+  <template id="tool">
+    <button>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use/></svg>
+      <span></span>
+    </button>
+  </template>
+</body>
+</html>

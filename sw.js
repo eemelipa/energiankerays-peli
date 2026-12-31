@@ -1,4 +1,4 @@
-const version = "energia-8";
+const version = "energia-9";
 const files = [
   "./",
   "./index.html",
@@ -6,6 +6,33 @@ const files = [
   "./render.js",
   "./icon.png",
   "./game.webmanifest",
+  "./pelit/",
+  "./pelit/index.html",
+  "./pelit/pelit.webmanifest",
+  "./auloku/",
+  "./auloku/adventure.js",
+  "./auloku/boards.js",
+  "./auloku/cabin.js",
+  "./auloku/camera.js",
+  "./auloku/cast.js",
+  "./auloku/cellar.js",
+  "./auloku/companions.js",
+  "./auloku/game.js",
+  "./auloku/hahmot.png",
+  "./auloku/hahmot.svg",
+  "./auloku/homes.js",
+  "./auloku/housing.js",
+  "./auloku/index.html",
+  "./auloku/niitty.svg",
+  "./auloku/paint.js",
+  "./auloku/selat.png",
+  "./auloku/stairs.js",
+  "./auloku/style.css",
+  "./auloku/talot.png",
+  "./auloku/temperature.js",
+  "./auloku/tools.js",
+  "./auloku/tupa.png",
+  "./auloku/vehicles.js",
 ];
 
 self.addEventListener("install", (event) => {

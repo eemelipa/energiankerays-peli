@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#65c8ef"/><stop offset=".62" stop-color="#fffbc9"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#bbdf60"/><stop offset="1" stop-color="#65ba52"/>
+    </linearGradient>
+    <path id="tuft" fill="#469e50" d="M0 0l-15-22 20 12 8-29 3 28 20-9L23 0Z"/>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="934" cy="197" r="100" fill="#fffcca" opacity=".36"/>
+  <circle cx="934" cy="197" r="78" fill="#fff4a8"/>
+  <path fill="#78beb0" d="M0 426Q260 260 590 490L800 329Q830 310 860 340L1080 509Q1330 280 1600 418V800H0Z"/>
+  <path fill="#50a880" d="M0 580Q390 324 820 560Q1300 366 1600 513V800H0Z"/>
+  <path fill="#83c957" d="M0 535Q520 712 1140 520Q1350 460 1600 530V900H0Z"/>
+  <path fill="url(#grass)" d="M0 602Q310 520 802 640Q1284 737 1600 535V1000H0Z"/>
+  <path fill="#f3d183" d="M660 1000Q611 865 887 770Q1045 712 841 648Q1180 710 988 805Q752 911 960 1000Z"/>
+  <use href="#tuft" x="560" y="905"/><use href="#tuft" x="700" y="746"/>
+  <use href="#tuft" x="1114" y="861"/><use href="#tuft" x="269" y="793"/>
+  <use href="#tuft" x="1371" y="945"/>
+</svg>
